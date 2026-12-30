@@ -6,8 +6,9 @@ here depends on a particular client. Everything is reconstruction from public
 protocol notes, community captures, decompiled official app code, and firmware
 image analysis, with confidence levels stated per claim.
 
-Scope: WHOOP 4.0 ("MAVERICK"-class hardware is 5.0; 4.0 documented separately)
-and WHOOP 5.0 / MG (codename MAVERICK, firmware 50.41.1.0 / 50.42.1.0).
+Scope: WHOOP 4.0 and WHOOP 5.0 / MG (gen-5 hardware codenames MAVERICK = 5.0
+and GOOSE = MG; same flat firmware image serves both boards, firmware
+50.41.1.0 / 50.42.1.0).
 
 ---
 
@@ -345,6 +346,43 @@ Rules that keep reconstructions honest:
   Cortex-M4F image, vector table at +0x200): SIGPROC/SpO2 log strings, AFE
   identity, feature-flag inventory, console menus, Memfault metric names,
   HeartKey ECG output formats.
+
+## 9. Firmware distribution & storage (official app)
+
+How a firmware update reaches the strap, per the decompiled Android app:
+
+1. `PeriodicFwUpdateCheckWorker` polls `POST firmware-service/v4/firmware/check`
+   (`getDesiredDeviceFirmwareConfig(deviceName, chipFirmwareVersions)`) for a
+   newer `DesiredDeviceFirmwareConfig`.
+2. `POST firmware-service/v4/firmware/version`
+   (`downloadFirmwareUpdate`) returns `DesiredDeviceFirmwareUpdate`:
+   `desired_device_firmware_config` + `firmware_zip_file` (a URL) plus the
+   per-chip version lists (`current_chip_firmwares`,
+   `chip_firmwares_of_upgrade`). Multi-chip: the zip bundles the MCU image
+   (e.g. maverick `<ver>.zbin`) plus co-processor images (Nordic BLE, MAXIM
+   AFE firmware).
+3. All firmware-service calls ride the normal authenticated session
+   (`Authorization: Bearer`, `AuthToken`/`AuthMaterial` from
+   `auth-service/v2/whoop/*`); `reportFirmwareUpdateResult` additionally sends
+   `X-WHOOP-Auxiliary-Device-Id`. There is no anonymous/public download path.
+4. `FirmwareUpdateWorker` requires a connected strap and a decodable
+   `WhoopFwDevice`; otherwise it aborts ("Strap is not connected. Cancelling
+   FW Update job").
+5. The zip is cached in app-private storage at
+   `/data/data/com.whoop.android/files/whoop_firmware/`, named by device
+   serial and version (`<serial>-<version>` style). The helper
+   (`firmwareFilesHelper`) checks this cache before re-downloading; old
+   versions can accumulate until cleaned.
+6. Transfer to the strap uses the on-strap WUFF update protocol (CRC-checked
+   update image, parsed and flashed by the band itself — "Update image CRC
+   valid" in firmware logs).
+
+Hardware codenames (official app enum): GEN_4 (WHOOP 4.0, version 4),
+MAVERICK (WHOOP 5.0, version 5), GOOSE (WHOOP MG, version 5), plus unannounced
+PUFFIN / MONUMENT / SYMPHONY. Maverick and Goose share one GATT service UUID
+(`fd4b0001-...`) and one firmware image with per-board feature gating (ECG is
+built for Maverick and gated out on Goose: "ECG Control not supported on
+Goose hardware").
 
 Raw captures and the firmware image are not redistributed here. Trademarks and
 IP belong to WHOOP, Inc.; this document describes interoperability facts for
