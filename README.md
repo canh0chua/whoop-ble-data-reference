@@ -74,6 +74,154 @@ frame, not notification-local; a record can span BLE fragments.
 4.0 equivalents: type 40 (realtime HR+R-R), type 43 (realtime raw layouts
 1,917 B IMU / 1,921 B optical), type 47 (historical v5/7/9/12/24/25).
 
+### 2.3 Command reference (canonical matrix, IDs 1–159)
+
+Status: **S** = supported for the firmware version, **U** = not in documented set, **P** = partial/implemented outside documented set, **O** = observed outside documented set, **?** = unknown.
+
+| ID | WHOOP 4 (41.17.6.0) | W4 | WHOOP 5/MG (50.42.1.0) | W5 | Detail |
+|---|---|:---:|---|:---:|---|
+| 1 | — | U | `LINK_VALID` | S | W5 |
+| 2 | — | U | — | U | — |
+| 3 | `TOGGLE_REALTIME_HR` | P/U | `TOGGLE_REALTIME_HR` | S | W4 · W5 |
+| 4–5 | — | U | — | U | — |
+| 6 | `GET_HARDWARE_INFO` | S | — | U | — |
+| 7 | `REPORT_VERSION_INFO` | S | — | U | W4 |
+| 8–9 | — | U | — | U | — |
+| 10 | `SET_CLOCK` | O/U | `SET_CLOCK_DEPRECATED` | S | W4 · W5 |
+| 11 | `GET_CLOCK` | O/U | `GET_CLOCK_DEPRECATED` | S | W4 · W5 |
+| 12–13 | — | U | — | U | — |
+| 14 | `TOGGLE_GENERIC_HR_PROFILE` | S | `TOGGLE_GENERIC_HR_PROFILE` | S | W5 |
+| 15 | `FORGET_BONDS` | S | `FORGET_BONDS` | S | Sensitive |
+| 16 | `TOGGLE_R7_DATA_COLLECTION` | S | — | U | — |
+| 17–18 | — | U | — | U | — |
+| 19 | `SET_R7_REALTIME_STREAM` | S | `RUN_HAPTIC_PATTERN_MAVERICK` | S | W4 · W5 Haptics |
+| 20 | `ABORT_HISTORICAL_TRANSMITS` | O/U | `ABORT_HISTORICAL_TRANSMITS` | S | W4 · W5 |
+| 21 | — | U | — | U | — |
+| 22 | `SEND_HISTORICAL_DATA` | O/U | `SEND_HISTORICAL_DATA` | S | W4 · W5 |
+| 23 | `HISTORICAL_DATA_RESULT` | O/U | `HISTORICAL_DATA_RESULT` | S | W4 · W5 |
+| 24 | — | U | — | U | — |
+| 25 | `FORCE_TRIM` | S | `FORCE_TRIM` | S | Sensitive |
+| 26 | `GET_BATTERY_LEVEL` | S | `GET_BATTERY_LEVEL` | S | W4 · W5 |
+| 27–28 | — | U | — | U | — |
+| 29 | `REBOOT_STRAP` | S | `REBOOT_STRAP` | S | W4 · W5 |
+| 30–31 | — | U | — | U | — |
+| 32 | `POWER_CYCLE_STRAP` | S | `POWER_CYCLE_STRAP` | S | W4 · W5 |
+| 33 | `SET_READ_POINTER` | S | `SET_READ_POINTER` | S | Sensitive |
+| 34 | `GET_DATA_RANGE` | S | `GET_DATA_RANGE` | S | W4 · W5 |
+| 35 | `GET_HELLO_HARVARD` | S | `GET_HELLO_HARVARD` | S | W4 · W5 |
+| 36 | `START_FIRMWARE_LOAD` | S | — | U | — |
+| 37 | `LOAD_FIRMWARE_DATA` | S | — | U | — |
+| 38 | `PROCESS_FIRMWARE_IMAGE` | S | — | U | — |
+| 39 | `SET_LED_DRIVE` | S | — | U | — |
+| 40 | `GET_LED_DRIVE` | S | — | U | — |
+| 41 | `SET_TIA_GAIN` | S | — | U | — |
+| 42 | `GET_TIA_GAIN` | S | — | U | — |
+| 43 | `SET_BIAS_OFFSET` | S | — | U | — |
+| 44 | `GET_BIAS_OFFSET` | S | — | U | — |
+| 45 | `ENTER_BLE_DFU` | S | — | U | — |
+| 46 | `SEND_R7_PACKETS` | S | — | U | — |
+| 47 | `SEND_R9_PACKETS` | S | — | U | — |
+| 48 | `SEND_EVENT_PACKETS` | S | `SEND_EVENT_PACKETS` | S | W5 |
+| 49 | `SAVE_R7_PACKETS` | S | — | U | — |
+| 50 | `SAVE_R9_PACKETS` | S | — | U | — |
+| 51 | `RESET_SIGNAL_PROCESSING` | S | — | U | — |
+| 52 | `SET_DP_TYPE` | S | — | U | — |
+| 53 | `FORCE_DP_TYPE` | S | — | U | — |
+| 54 | `GET_DP_TYPE` | S | — | U | — |
+| 55 | `PERSISTENT_SAVE_R10_R11` | S | — | U | — |
+| 56 | `PERSISTENT_SAVE_R9` | S | — | U | — |
+| 57 | `PERSISTENT_SET_AFE_CHANNEL` | S | — | U | — |
+| 58 | `CONFIGURE_RAW_TRANSMIT_ONLY` | S | — | U | — |
+| 59 | `SEND_R10_R11_PACKETS` | S | — | U | — |
+| 60 | `SAVE_R10_R11_PACKETS` | S | — | U | — |
+| 61 | `SET_AFE_PARAMETERS` | S | `SET_AFE_PARAMETERS` | S | Config |
+| 62 | `GET_AFE_PARAMETERS` | S | `GET_AFE_PARAMETERS` | S | Config |
+| 63 | `SEND_R10_R11_REALTIME` | S | — | U | W4 |
+| 64 | `PERSISTENT_SAVE_R10_R11_ALIAS` | S | — | U | — |
+| 65 | `GET_PACKET_CONFIG` | S | — | U | — |
+| 66 | `SET_ALARM_TIME` | S | `SET_ALARM_TIME` | S | W4 · W5 |
+| 67 | `GET_ALARM_TIME` | S | `GET_ALARM_TIME` | S | W4 · W5 |
+| 68 | `RUN_ALARM` | S | `RUN_ALARM` | S | W4 · W5 |
+| 69 | `DISABLE_ALARM` | S | `DISABLE_ALARM` | S | W4 · W5 |
+| 70 | `SAVE_R12_OR_R24_PACKETS` | S | — | U | — |
+| 71 | `SEND_R12_OR_R24_PACKETS` | S | — | U | — |
+| 72 | `PERSISTENT_SAVE_R12_OR_R24` | S | — | U | — |
+| 73 | `SET_SMART_ALARM_HAPTICS_PATTERN` | S | — | U | — |
+| 74 | `GET_SMART_ALARM_HAPTICS_PATTERN` | S | — | U | — |
+| 75 | `GET_PROTOCOL_VERSION` | S | — | U | — |
+| 76 | `GET_ADVERTISING_NAME_HARVARD` | S | — | U | W4 |
+| 77 | `SET_ADVERTISING_NAME_HARVARD` | S | — | U | W4 |
+| 78 | `OPERATION_UNRESOLVED` | S | — | U | — |
+| 79 | `RUN_HAPTICS_PATTERN` | S | — | U | W4 |
+| 80 | `GET_ALL_HAPTICS_PATTERN` | S | — | U | — |
+| 81 | `START_RAW_DATA` | S | `START_RAW_DATA` | S | W4 · W5 |
+| 82 | `STOP_RAW_DATA` | S | `STOP_RAW_DATA` | S | W4 · W5 |
+| 83 | `VERIFY_FIRMWARE_IMAGE` | S | `VERIFY_FIRMWARE_IMAGE` | S | Updates |
+| 84 | `GET_BODY_LOCATION_AND_STATUS` | S | `GET_BODY_LOCATION_AND_STATUS` | S | W4 · W5 |
+| 85 | `LOAD_FIRMWARE_DATA_ALIAS` | S | — | U | — |
+| 86–95 | — | U | — | U | — |
+| 96 | `ENTER_HIGH_FREQ_SYNC` | S | `ENTER_HIGH_FREQ_SYNC` | S | W4 · W5 |
+| 97 | `EXIT_HIGH_FREQ_SYNC` | S | `EXIT_HIGH_FREQ_SYNC` | S | W4 · W5 |
+| 98 | `GET_EXTENDED_BATTERY_INFO` | S | — | U | W4 |
+| 99 | `RESET_FUEL_GAUGE` | S | — | U | — |
+| 100 | `CALIBRATE_CAPSENSE` | S | — | U | — |
+| 101 | `RESET_CAPSENSE` | S | — | U | — |
+| 102 | `ENABLE_BLE_UART` | S | — | U | — |
+| 103 | `DISABLE_BLE_UART` | S | `DISABLE_BLE_UART` | S | W5 |
+| 104 | — | U | — | U | — |
+| 105 | — | U | `TOGGLE_IMU_MODE_HISTORICAL` | S | Config |
+| 106 | `SET_IMU_DATA_STREAM` | S | `TOGGLE_IMU_MODE` | S | W4 · Config |
+| 107 | `GET_IMU_DATA_STREAM` | S | `ENABLE_OPTICAL_DATA` | S | W4 · Config |
+| 108 | — | U | `TOGGLE_OPTICAL_MODE` | S | Config |
+| 109–114 | — | U | — | U | — |
+| 115 | `START_DEVICE_CONFIG_KEY_EXCHANGE` | S | `START_DEVICE_CONFIG_KEY_EXCHANGE` | S | Config |
+| 116 | `SEND_NEXT_DEVICE_CONFIG` | S | `SEND_NEXT_DEVICE_CONFIG` | S | Config |
+| 117 | `START_FF_KEY_EXCHANGE` | S | `START_FF_KEY_EXCHANGE` | S | W4 · Config |
+| 118 | `SEND_NEXT_FF` | S | `SEND_NEXT_FF` | S | W4 · Config |
+| 119 | `SET_DEVICE_CONFIG_VALUE` | S | `SET_DEVICE_CONFIG_VALUE` | S | Config |
+| 120 | `SET_FF_VALUE` | S | `SET_FF_VALUE` | S | Config |
+| 121 | `GET_DEVICE_CONFIG_VALUE` | S | `GET_DEVICE_CONFIG_VALUE` | S | Config |
+| 122 | `STOP_HAPTICS` | P/U | `STOP_HAPTICS` | S | W4 · W5 |
+| 123 | — | U | `SELECT_WRIST` | S | ECG |
+| 124 | — | U | `TOGGLE_LABRADOR_DATA_GENERATION` | S | ECG |
+| 125 | — | U | `TOGGLE_LABRADOR_RAW_SAVE` | S | ECG |
+| 126 | — | U | `Send raw ECG` | S | ECG |
+| 127 | — | U | `Save filtered ECG` | S | ECG |
+| 128 | `GET_FF_VALUE` | S | `GET_FF_VALUE` | S | Config |
+| 129 | `SET_R12_REALTIME_STREAM` | S | — | U | — |
+| 130 | `GET_R12_REALTIME_STREAM` | S | — | U | — |
+| 131 | `SET_SEND_R19_PACKETS` | S | — | U | — |
+| 132 | `GET_SEND_R19_PACKETS` | S | — | U | — |
+| 133–137 | — | ? | — | U | — |
+| 138 | — | ? | `SET_SIGNAL_PROCESSING_CONFIGURATION` | S | Service |
+| 139 | — | ? | `TOGGLE_LABRADOR_FILTERED` | S | ECG |
+| 140 | — | ? | `SET_ADVERTISING_NAME` | S | Service |
+| 141 | — | ? | `GET_ADVERTISING_NAME` | S | Service |
+| 142 | — | ? | `START_FIRMWARE_LOAD_NEW` | S | Updates |
+| 143 | — | ? | `LOAD_FIRMWARE_DATA_NEW` | S | Updates |
+| 144 | — | ? | `PROCESS_FIRMWARE_IMAGE_NEW` | S | Updates |
+| 145 | — | ? | `GET_HELLO` | S | W5 |
+| 146 | — | ? | `SET_CLOCK` | S | W5 |
+| 147 | — | ? | `GET_CLOCK` | S | W5 |
+| 148 | — | ? | `SET_WEAR_DETECTION_OVERRIDE` | S | Service |
+| 149 | — | ? | `SET_LED_ACCESSIBILITY` | S | Service |
+| 150 | — | ? | `Set gyro mode` | S | Config |
+| 151 | — | ? | `GET_BATTERY_PACK_INFO` | S | Transport |
+| 152 | — | ? | `Get gyro mode status` | S | Config |
+| 153 | — | ? | `TOGGLE_PERSISTENT_R20` | S | Config |
+| 154 | — | ? | `TOGGLE_PERSISTENT_R21` | S | Config |
+| 155 | — | ? | `START_CERTIFICATE_TRANSFER` | S | Certs |
+| 156 | — | ? | `LOAD_CERTIFICATE` | S | Certs |
+| 157 | — | ? | `VERIFY_CERTIFICATE` | S | Certs |
+| 158 | — | ? | `PROCESS_CERTIFICATE` | S | Certs |
+| 159 | — | ? | `LOCK_DEVICE` | S | Certs |
+
+**Key observations:**
+- WHOOP 4 has 85 `S`, 47 `U` IDs 1–132; WHOOP 5/MG has 71 `S`, 88 `U` IDs 1–159.
+- 34 IDs supported by both, 51 only WHOOP 4, 15 only WHOOP 5/MG within 1–132, 22 only WHOOP 5/MG at 138–159.
+- Numeric overlap ≠ semantic parity; payloads differ even for same-name commands.
+- Certificate commands (155–159) are new in 5.0/MG; the firmware image I inspected (50.41.1.0) has no cert/PKI strings in the main app image — the WUFF update path uses CRC, not signature verification.
+
 ---
 
 ## 3. Record layouts (decodable today)
